@@ -8,8 +8,8 @@
 # latest-version does, so a box reading the pointer mid-publish can only ever see the old, complete release or the
 # new, complete one — never a dangling reference to a release that isn't fully uploaded yet.
 #
-# AWS access is GitHub OIDC into the agentparley-tunnel-release role (AgentParley's infrastructure/aws/global.yaml),
-# which trusts only tunnel-v* tags of this repo — there is no stored key.
+# AWS access is GitHub OIDC into the agentparley-tunnel-publisher role (AgentParley's infrastructure/aws/identity.yaml),
+# which trusts only this repo's tunnel-v* tags and main (cli-pins.yaml's publish job) — there is no stored key.
 #
 # This is the PUBLIC daemon repo. The wire contract in proto/tunnel.proto is mirrored from the server monorepo,
 # which owns it; the monorepo's own pipeline fails if the two ever drift (it reads this repo's proto over HTTPS).
@@ -62,7 +62,7 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::990851549648:role/agentparley-tunnel-release
+          role-to-assume: arn:aws:iam::990851549648:role/agentparley-tunnel-publisher
           aws-region: eu-central-1
 
       - name: publish
