@@ -13,8 +13,8 @@
 # Secrets (repository): RELEASE_SIGNING_KEY (the Ed25519 key release.yaml also signs with), PROBE_OPENAI_API_KEY and
 # PROBE_CLAUDE_OAUTH_TOKEN (from `claude setup-token`, on a test account) for the probes.
 #
-# AWS access is GitHub OIDC into the agentparley-tunnel-release role, the same one release.yaml uses. That role's trust
-# policy (AgentParley's infrastructure/aws/global.yaml) must allow this repository's main branch for the publish job.
+# AWS access is GitHub OIDC into the agentparley-tunnel-publisher role, the same one release.yaml uses. That role's trust
+# policy (AgentParley's infrastructure/aws/identity.yaml) must allow this repository's main branch for the publish job.
 name: cli-pins
 
 on:
@@ -137,7 +137,7 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::990851549648:role/agentparley-tunnel-release
+          role-to-assume: arn:aws:iam::990851549648:role/agentparley-tunnel-publisher
           aws-region: eu-central-1
 
       - name: publish
