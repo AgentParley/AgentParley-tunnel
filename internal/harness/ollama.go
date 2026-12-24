@@ -42,7 +42,8 @@ type ollamaTagsResponse struct {
 }
 
 type ollamaShowResponse struct {
-	ModelInfo map[string]json.Number `json:"model_info"`
+	// Raw, because Ollama mixes text, numbers, booleans and lists in here.
+	ModelInfo map[string]json.RawMessage `json:"model_info"`
 }
 
 func (h *ollamaHarness) ListModels(ctx context.Context) ([]Model, error) {
@@ -92,8 +93,9 @@ func (h *ollamaHarness) contextLength(ctx context.Context, modelName string) int
 	}
 	for key, value := range showResponse.ModelInfo {
 		if strings.HasSuffix(key, ".context_length") {
-			if length, err := value.Int64(); err == nil && length > 0 {
-				return int(length)
+			var length int
+			if err := json.Unmarshal(value, &length); err == nil && length > 0 {
+				return length
 			}
 		}
 	}
